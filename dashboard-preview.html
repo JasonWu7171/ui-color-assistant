@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — 品牌配色预览</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   CSS 自定义属性 · 品牌色系 #E62828
+═══════════════════════════════════════ */
+:root {
+  --p-50:  #FFF2F2;
+  --p-100: #FFE1E1;
+  --p-200: #FFC2C2;
+  --p-300: #FF9090;
+  --p-400: #F05050;
+  --p-500: #E62828;
+  --p-600: #CC1515;
+  --p-700: #A80E0E;
+  --p-800: #820A0A;
+  --p-900: #5C0606;
+
+  --n-50:  #FAF8F8;
+  --n-100: #F5F0F0;
+  --n-200: #EAE4E4;
+  --n-300: #D4CCCC;
+  --n-400: #B0A8A8;
+  --n-500: #8A8080;
+  --n-600: #665A5A;
+  --n-700: #4A4040;
+  --n-800: #2E2626;
+  --n-900: #1C1414;
+
+  --success: #18A558;
+  --success-bg: #F0FDF4;
+  --warning: #F59E0B;
+  --warning-bg: #FFFBEB;
+  --error: #E62828;
+  --error-bg: #FFF2F2;
+  --info: #2563EB;
+  --info-bg: #EFF6FF;
+
+  /* Semantic tokens — Light */
+  --color-primary:       var(--p-500);
+  --color-primary-hover: var(--p-400);
+  --color-primary-active:var(--p-600);
+  --color-bg:            var(--n-50);
+  --color-surface:       #FFFFFF;
+  --color-surface-2:     var(--n-100);
+  --color-border:        var(--n-200);
+  --color-border-strong: var(--n-300);
+  --color-text-1:        var(--n-900);
+  --color-text-2:        var(--n-700);
+  --color-text-3:        var(--n-500);
+  --color-sidebar-bg:    var(--n-900);
+  --color-sidebar-text:  var(--n-300);
+  --color-sidebar-muted: var(--n-600);
+  --color-sidebar-active-bg: var(--p-500);
+  --color-sidebar-active-text: #FFF;
+  --color-sidebar-hover-bg: rgba(255,255,255,0.06);
+
+  --shadow-sm: 0 1px 3px rgba(28,20,20,0.06), 0 1px 2px rgba(28,20,20,0.04);
+  --shadow-md: 0 4px 12px rgba(28,20,20,0.08), 0 2px 4px rgba(28,20,20,0.04);
+  --shadow-lg: 0 8px 24px rgba(28,20,20,0.10), 0 4px 8px rgba(28,20,20,0.06);
+  --shadow-red: 0 4px 16px rgba(230,40,40,0.25);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+[data-theme="dark"] {
+  --color-bg:            var(--n-900);
+  --color-surface:       var(--n-800);
+  --color-surface-2:     #241C1C;
+  --color-border:        var(--n-700);
+  --color-border-strong: var(--n-600);
+  --color-text-1:        var(--n-50);
+  --color-text-2:        var(--n-300);
+  --color-text-3:        var(--n-500);
+  --color-primary:       var(--p-400);
+  --color-primary-hover: var(--p-300);
+  --color-primary-active:var(--p-500);
+  --color-sidebar-bg:    #130E0E;
+  --color-sidebar-text:  var(--n-400);
+  --color-sidebar-muted: var(--n-700);
+  --color-sidebar-active-bg: var(--p-600);
+  --color-sidebar-active-text: #FFF;
+
+  --success-bg: #0D2B1A;
+  --warning-bg: #2B1E00;
+  --error-bg:   #2E1414;
+  --info-bg:    #0D1B3E;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.35);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.40);
+  --shadow-red: 0 4px 16px rgba(230,40,40,0.35);
+}
+
+/* ═══════════════════════════════════════  RESET & BASE  */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+body {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text-1);
+  line-height: 1.5;
+  transition: background 0.25s, color 0.25s;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; }
+
+/* ═══════════════════════════════════════  LAYOUT  */
+.app {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════  SIDEBAR  */
+.sidebar {
+  background: var(--color-sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  transition: background 0.25s;
+  border-right: 1px solid rgba(255,255,255,0.04);
+}
+
+.sidebar-logo {
+  padding: 28px 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 8px;
+}
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--p-500);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-red);
+}
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #FAF8F8;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-sidebar-muted);
+  padding: 16px 24px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 24px;
+  margin: 1px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--color-sidebar-text);
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.nav-item:hover {
+  background: var(--color-sidebar-hover-bg);
+  color: #FAF8F8;
+}
+.nav-item.active {
+  background: var(--color-sidebar-active-bg);
+  color: var(--color-sidebar-active-text);
+  font-weight: 500;
+  box-shadow: var(--shadow-red);
+}
+.nav-item .nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--p-500);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 20px;
+  min-width: 18px;
+  text-align: center;
+}
+.nav-item.active .nav-badge {
+  background: rgba(255,255,255,0.25);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 12px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.user-card:hover { background: var(--color-sidebar-hover-bg); }
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--p-400), var(--p-700));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #FAF8F8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-role {
+  font-size: 11px;
+  color: var(--color-sidebar-muted);
+}
+
+/* ═══════════════════════════════════════  MAIN  */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* TOPBAR */
+.topbar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 28px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background 0.25s, border-color 0.25s;
+}
+.topbar-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text-1);
+  flex: 1;
+}
+.topbar-title span {
+  color: var(--color-text-3);
+  font-weight: 400;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  height: 34px;
+  width: 200px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-box:focus-within {
+  border-color: var(--p-300);
+  box-shadow: 0 0 0 3px rgba(230,40,40,0.1);
+}
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--color-text-1);
+  font-family: inherit;
+  width: 100%;
+}
+.search-box input::placeholder { color: var(--color-text-3); }
+.search-icon { color: var(--color-text-3); flex-shrink: 0; }
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.icon-btn {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-2);
+  transition: all 0.15s;
+  position: relative;
+}
+.icon-btn:hover { background: var(--color-surface-2); border-color: var(--color-border-strong); }
+.icon-btn .dot {
+  position: absolute; top: 6px; right: 6px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--p-500);
+  border: 1.5px solid var(--color-surface);
+}
+
+.theme-toggle {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-2);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.theme-toggle:hover {
+  background: var(--p-50);
+  border-color: var(--p-200);
+  color: var(--p-500);
+}
+
+/* CONTENT */
+.content { padding: 28px; flex: 1; }
+
+/* STATS CARDS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.4s ease both;
+}
+.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.stat-card.red::before   { background: var(--p-500); }
+.stat-card.green::before { background: var(--success); }
+.stat-card.amber::before { background: var(--warning); }
+.stat-card.blue::before  { background: var(--info); }
+
+.stat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stat-icon {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.stat-icon.red   { background: var(--p-50);    color: var(--p-500); }
+.stat-icon.green { background: var(--success-bg); color: var(--success); }
+.stat-icon.amber { background: var(--warning-bg); color: var(--warning); }
+.stat-icon.blue  { background: var(--info-bg);  color: var(--info); }
+
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text-1);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+.stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+.stat-trend.up   { color: var(--success); background: var(--success-bg); }
+.stat-trend.down { color: var(--error);   background: var(--error-bg); }
+
+/* CHART ROW */
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text-1);
+}
+.card-subtitle {
+  font-size: 12px;
+  color: var(--color-text-3);
+  margin-top: 2px;
+}
+.card-body { padding: 20px; }
+
+/* CHART */
+.chart-area {
+  height: 200px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.chart-bar-group {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+.bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  transition: opacity 0.15s;
+  cursor: pointer;
+  position: relative;
+}
+.bar:hover { opacity: 0.8; }
+.bar-primary { background: var(--p-500); }
+.bar-secondary { background: var(--p-200); }
+[data-theme="dark"] .bar-secondary { background: var(--p-800); }
+
+.chart-labels {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0 0;
+}
+.chart-label {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-3);
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-2);
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+}
+
+/* DONUT */
+.donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.donut-svg { position: relative; }
+.donut-center-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.donut-main-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-1);
+  line-height: 1;
+}
+.donut-sub {
+  font-size: 11px;
+  color: var(--color-text-3);
+}
+.donut-legend {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.donut-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.donut-legend-color {
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.donut-legend-label { flex: 1; color: var(--color-text-2); }
+.donut-legend-val {
+  font-weight: 600;
+  color: var(--color-text-1);
+  font-variant-numeric: tabular-nums;
+}
+.donut-legend-pct {
+  font-size: 11px;
+  color: var(--color-text-3);
+  min-width: 34px;
+  text-align: right;
+}
+
+/* TABLE */
+.table-card { margin-bottom: 24px; }
+.table-actions { display: flex; align-items: center; gap: 8px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead tr {
+  border-bottom: 1px solid var(--color-border);
+}
+th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-1);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr {
+  transition: background 0.1s;
+  cursor: pointer;
+}
+tbody tr:hover { background: var(--color-surface-2); }
+
+.cell-meta { color: var(--color-text-3); font-size: 12px; margin-top: 1px; }
+.cell-amount {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; }
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-success::before { background: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-warning::before { background: var(--warning); }
+.badge-error   { background: var(--error-bg);   color: var(--error); }
+.badge-error::before   { background: var(--error); }
+.badge-info    { background: var(--info-bg);    color: var(--info); }
+.badge-info::before    { background: var(--info); }
+.badge-neutral { background: var(--color-surface-2); color: var(--color-text-2); }
+.badge-neutral::before { background: var(--color-text-3); }
+
+.progress-bar {
+  height: 5px;
+  background: var(--color-border);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 80px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--p-500);
+  transition: width 0.4s ease;
+}
+.progress-fill.green { background: var(--success); }
+.progress-fill.amber { background: var(--warning); }
+
+/* BOTTOM ROW */
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ALERTS */
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  animation: fadeUp 0.5s ease both;
+}
+.alert:last-child { margin-bottom: 0; }
+.alert-success { background: var(--success-bg); border-color: rgba(24,165,88,0.2); color: var(--success); }
+.alert-warning { background: var(--warning-bg); border-color: rgba(245,158,11,0.2); color: var(--warning); }
+.alert-error   { background: var(--error-bg);   border-color: rgba(230,40,40,0.2);  color: var(--error); }
+.alert-info    { background: var(--info-bg);    border-color: rgba(37,99,235,0.2);  color: var(--info); }
+.alert-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.alert-title { font-weight: 600; color: var(--color-text-1); }
+.alert-desc  { font-size: 12px; color: var(--color-text-2); margin-top: 2px; }
+
+/* ACTIVITY */
+.activity-list { display: flex; flex-direction: column; }
+.activity-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.activity-content { flex: 1; min-width: 0; }
+.activity-text { font-size: 13px; color: var(--color-text-1); }
+.activity-text strong { color: var(--color-primary); font-weight: 500; }
+.activity-time { font-size: 11.5px; color: var(--color-text-3); margin-top: 2px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-red);
+}
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: 0 4px 20px rgba(230,40,40,0.35);
+}
+.btn-primary:active { background: var(--color-primary-active); }
+.btn-secondary {
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  border-color: var(--color-border);
+}
+.btn-secondary:hover {
+  background: var(--color-border);
+  color: var(--color-text-1);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-2);
+  border-color: transparent;
+}
+.btn-ghost:hover { background: var(--color-surface-2); color: var(--color-text-1); }
+
+.btn-sm { height: 28px; padding: 0 12px; font-size: 12px; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stat-card:nth-child(2) { animation-delay: 0.10s; }
+.stat-card:nth-child(3) { animation-delay: 0.15s; }
+.stat-card:nth-child(4) { animation-delay: 0.20s; }
+.chart-row .card:nth-child(1) { animation-delay: 0.25s; }
+.chart-row .card:nth-child(2) { animation-delay: 0.30s; }
+.table-card { animation: fadeUp 0.5s ease 0.35s both; }
+.bottom-row .card:nth-child(1) { animation-delay: 0.40s; }
+.bottom-row .card:nth-child(2) { animation-delay: 0.45s; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--n-300); border-radius: 3px; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: var(--n-700); }
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">N</div>
+      <span class="logo-name">NOVA</span>
+    </div>
+
+    <span class="sidebar-section-label">主菜单</span>
+    <a class="nav-item active" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/>
+        <rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>
+      </svg>
+      概览
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M1 12 L4 7 L7 9 L10 4 L13 6 L15 2"/><circle cx="15" cy="2" r="1.5" fill="currentColor"/>
+      </svg>
+      数据分析
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 2a5 5 0 100 12A5 5 0 008 2zM8 6v2l1.5 1.5"/>
+      </svg>
+      订单管理
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="6" cy="5" r="3"/><path d="M1 14c0-3 2-4.5 5-4.5s5 1.5 5 4.5"/>
+        <path d="M11 3a3 3 0 010 4M15 14c0-2.5-1.5-4-3.5-4.5"/>
+      </svg>
+      用户中心
+    </a>
+
+    <span class="sidebar-section-label">运营工具</span>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="1" y="3" width="14" height="10" rx="2"/>
+        <path d="M5 3V2M11 3V2M1 7h14"/>
+      </svg>
+      活动管理
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M13 2H3a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V3a1 1 0 00-1-1zM5 6h6M5 9h4"/>
+      </svg>
+      内容管理
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2 2h12v10H2zM5 12l3 2 3-2"/>
+        <path d="M5 6h6M5 8.5h4"/>
+      </svg>
+      消息推送
+      <span class="nav-badge">3</span>
+    </a>
+
+    <span class="sidebar-section-label">系统</span>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="8" cy="8" r="2.5"/>
+        <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M11.54 4.46l-1.41 1.41M4.95 11.54l-1.41 1.41"/>
+      </svg>
+      系统设置
+    </a>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar">WJ</div>
+        <div class="user-info">
+          <div class="user-name">吴嘉诚</div>
+          <div class="user-role">管理员</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#665A5A" stroke-width="1.5">
+          <path d="M6 4l4 4-4 4"/>
+        </svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ─── -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-title">
+        概览
+        <span>2026年4月数据</span>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L14 14"/>
+        </svg>
+        <input type="text" placeholder="搜索…">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 1a5 5 0 015 5c0 3 1.5 4 1.5 4H1.5S3 9 3 6a5 5 0 015-5zM6.5 13a1.5 1.5 0 003 0"/>
+          </svg>
+          <span class="dot"></span>
+        </button>
+        <button class="icon-btn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 4h12M4 8h8M6 12h4"/>
+          </svg>
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card red">
+          <div class="stat-header">
+            <div class="stat-label">总收入</div>
+            <div class="stat-icon red">💰</div>
+          </div>
+          <div class="stat-value">¥428.6万</div>
+          <div class="stat-footer">
+            <span class="stat-trend up">↑ 18.4%</span>
+            较上月
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-header">
+            <div class="stat-label">新增用户</div>
+            <div class="stat-icon green">👥</div>
+          </div>
+          <div class="stat-value">12,840</div>
+          <div class="stat-footer">
+            <span class="stat-trend up">↑ 6.2%</span>
+            较上月
+          </div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-header">
+            <div class="stat-label">订单总量</div>
+            <div class="stat-icon amber">📦</div>
+          </div>
+          <div class="stat-value">58,392</div>
+          <div class="stat-footer">
+            <span class="stat-trend down">↓ 2.1%</span>
+            较上月
+          </div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-header">
+            <div class="stat-label">客单价</div>
+            <div class="stat-icon blue">📊</div>
+          </div>
+          <div class="stat-value">¥73.40</div>
+          <div class="stat-footer">
+            <span class="stat-trend up">↑ 10.8%</span>
+            较上月
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">月度收入趋势</div>
+              <div class="card-subtitle">过去12个月</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--p-500)"></div> 本年
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--p-200)"></div> 去年
+              </div>
+            </div>
+          </div>
+          <div class="card-body" style="padding-bottom:12px">
+            <div class="chart-area" id="bar-chart"></div>
+            <div class="chart-labels" id="chart-labels"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">渠道分布</div>
+              <div class="card-subtitle">本月来源占比</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">详情</button>
+          </div>
+          <div class="card-body">
+            <div class="donut-wrap">
+              <div class="donut-svg" style="position:relative;width:160px;height:160px">
+                <svg width="160" height="160" viewBox="0 0 160 160">
+                  <!-- 各段：直播 38%, 搜索 24%, 社群 20%, 其他 18% -->
+                  <!-- 直播 #E62828 -->
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="var(--p-500)" stroke-width="20"
+                    stroke-dasharray="137 226" stroke-dashoffset="57" transform="rotate(-90 80 80)"/>
+                  <!-- 搜索 #2563EB -->
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="var(--info)" stroke-width="20"
+                    stroke-dasharray="86 277" stroke-dashoffset="-80" transform="rotate(-90 80 80)"/>
+                  <!-- 社群 #18A558 -->
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="var(--success)" stroke-width="20"
+                    stroke-dasharray="72 291" stroke-dashoffset="-166" transform="rotate(-90 80 80)"/>
+                  <!-- 其他 #F59E0B -->
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="var(--warning)" stroke-width="20"
+                    stroke-dasharray="65 298" stroke-dashoffset="-238" transform="rotate(-90 80 80)"/>
+                </svg>
+                <div class="donut-center-text">
+                  <div class="donut-main-val">4</div>
+                  <div class="donut-sub">渠道</div>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="donut-legend-row">
+                  <div class="donut-legend-color" style="background:var(--p-500)"></div>
+                  <span class="donut-legend-label">直播带货</span>
+                  <span class="donut-legend-val">¥163万</span>
+                  <span class="donut-legend-pct">38%</span>
+                </div>
+                <div class="donut-legend-row">
+                  <div class="donut-legend-color" style="background:var(--info)"></div>
+                  <span class="donut-legend-label">搜索引擎</span>
+                  <span class="donut-legend-val">¥103万</span>
+                  <span class="donut-legend-pct">24%</span>
+                </div>
+                <div class="donut-legend-row">
+                  <div class="donut-legend-color" style="background:var(--success)"></div>
+                  <span class="donut-legend-label">私域社群</span>
+                  <span class="donut-legend-val">¥86万</span>
+                  <span class="donut-legend-pct">20%</span>
+                </div>
+                <div class="donut-legend-row">
+                  <div class="donut-legend-color" style="background:var(--warning)"></div>
+                  <span class="donut-legend-label">其他渠道</span>
+                  <span class="donut-legend-val">¥77万</span>
+                  <span class="donut-legend-pct">18%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card table-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">近期订单</div>
+            <div class="card-subtitle">共 58,392 条记录</div>
+          </div>
+          <div class="table-actions">
+            <button class="btn btn-secondary btn-sm">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h12M5 8h6M7 12h2"/></svg>
+              筛选
+            </button>
+            <button class="btn btn-secondary btn-sm">导出</button>
+            <button class="btn btn-primary btn-sm">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
+              新建订单
+            </button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>订单号</th>
+              <th>客户</th>
+              <th>商品</th>
+              <th>金额</th>
+              <th>状态</th>
+              <th>进度</th>
+              <th>时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code style="font-size:12px;color:var(--color-text-2)">#ORD-20814</code></td>
+              <td>
+                <div style="font-weight:500">张小慧</div>
+                <div class="cell-meta">zhangxh@mail.com</div>
+              </td>
+              <td>新品礼盒套装 ×2</td>
+              <td><span class="cell-amount">¥ 348.00</span></td>
+              <td><span class="badge badge-success">已完成</span></td>
+              <td><div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div></td>
+              <td style="color:var(--color-text-3);font-size:12.5px">4月8日 14:32</td>
+            </tr>
+            <tr>
+              <td><code style="font-size:12px;color:var(--color-text-2)">#ORD-20813</code></td>
+              <td>
+                <div style="font-weight:500">李明远</div>
+                <div class="cell-meta">limr@corp.cn</div>
+              </td>
+              <td>年度会员权益包</td>
+              <td><span class="cell-amount">¥1,280.00</span></td>
+              <td><span class="badge badge-info">配送中</span></td>
+              <td><div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div></td>
+              <td style="color:var(--color-text-3);font-size:12.5px">4月8日 11:05</td>
+            </tr>
+            <tr>
+              <td><code style="font-size:12px;color:var(--color-text-2)">#ORD-20812</code></td>
+              <td>
+                <div style="font-weight:500">王雅婷</div>
+                <div class="cell-meta">wyt@163.com</div>
+              </td>
+              <td>限定款联名卫衣</td>
+              <td><span class="cell-amount">¥ 599.00</span></td>
+              <td><span class="badge badge-warning">待支付</span></td>
+              <td><div class="progress-bar"><div class="progress-fill amber" style="width:30%"></div></div></td>
+              <td style="color:var(--color-text-3);font-size:12.5px">4月8日 09:48</td>
+            </tr>
+            <tr>
+              <td><code style="font-size:12px;color:var(--color-text-2)">#ORD-20811</code></td>
+              <td>
+                <div style="font-weight:500">陈建国</div>
+                <div class="cell-meta">chenjg@biz.com</div>
+              </td>
+              <td>企业采购专项 ×50</td>
+              <td><span class="cell-amount">¥9,600.00</span></td>
+              <td><span class="badge badge-error">已退款</span></td>
+              <td><div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--p-200)"></div></div></td>
+              <td style="color:var(--color-text-3);font-size:12.5px">4月7日 16:20</td>
+            </tr>
+            <tr>
+              <td><code style="font-size:12px;color:var(--color-text-2)">#ORD-20810</code></td>
+              <td>
+                <div style="font-weight:500">刘思雨</div>
+                <div class="cell-meta">liusy@qq.com</div>
+              </td>
+              <td>护肤精华套装</td>
+              <td><span class="cell-amount">¥ 468.00</span></td>
+              <td><span class="badge badge-neutral">草稿</span></td>
+              <td><div class="progress-bar"><div class="progress-fill" style="width:10%;background:var(--n-400)"></div></div></td>
+              <td style="color:var(--color-text-3);font-size:12.5px">4月7日 10:15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="bottom-row">
+
+        <!-- ALERTS -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">系统通知</div>
+              <div class="card-subtitle">4条未处理提醒</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">全部标记已读</button>
+          </div>
+          <div class="card-body">
+            <div class="alert alert-error">
+              <div class="alert-icon">⚠️</div>
+              <div>
+                <div class="alert-title">库存预警</div>
+                <div class="alert-desc">限定款联名卫衣库存不足 20 件，请及时补货。</div>
+              </div>
+            </div>
+            <div class="alert alert-warning">
+              <div class="alert-icon">🔔</div>
+              <div>
+                <div class="alert-title">支付超时提醒</div>
+                <div class="alert-desc">订单 #ORD-20812 已超时 2 小时，将于 30 分钟后自动关闭。</div>
+              </div>
+            </div>
+            <div class="alert alert-success">
+              <div class="alert-icon">✅</div>
+              <div>
+                <div class="alert-title">活动上线成功</div>
+                <div class="alert-desc">「五一大促」活动已正常发布，预计触达用户 12 万+。</div>
+              </div>
+            </div>
+            <div class="alert alert-info">
+              <div class="alert-icon">ℹ️</div>
+              <div>
+                <div class="alert-title">系统维护通知</div>
+                <div class="alert-desc">计划 4月10日 02:00—04:00 进行数据库维护，期间部分功能暂停。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">操作日志</div>
+              <div class="card-subtitle">今日动态</div>
+            </div>
+            <button class="btn btn-ghost btn-sm">查看全部</button>
+          </div>
+          <div class="card-body">
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--p-500)"></div>
+                <div class="activity-content">
+                  <div class="activity-text"><strong>吴嘉诚</strong> 新建了订单 #ORD-20814</div>
+                  <div class="activity-time">14:32 · 操作员</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--info)"></div>
+                <div class="activity-content">
+                  <div class="activity-text">订单 <strong>#ORD-20813</strong> 状态更新为配送中</div>
+                  <div class="activity-time">11:08 · 系统自动</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--success)"></div>
+                <div class="activity-content">
+                  <div class="activity-text"><strong>五一大促</strong> 活动已成功发布</div>
+                  <div class="activity-time">10:55 · 运营团队</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--error)"></div>
+                <div class="activity-content">
+                  <div class="activity-text">订单 <strong>#ORD-20811</strong> 申请退款，金额 ¥9,600</div>
+                  <div class="activity-time">09:20 · 客服中心</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--warning)"></div>
+                <div class="activity-content">
+                  <div class="activity-text">库存预警：<strong>限定款联名卫衣</strong> 触发低库存阈值</div>
+                  <div class="activity-time">08:45 · 仓储系统</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--n-400)"></div>
+                <div class="activity-content">
+                  <div class="activity-text"><strong>系统</strong> 完成每日数据同步，共处理 58,392 条</div>
+                  <div class="activity-time">00:10 · 定时任务</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /bottom-row -->
+    </div><!-- /content -->
+  </main><!-- /main -->
+</div><!-- /app -->
+
+<script>
+/* ─── Theme Toggle ─── */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+}
+
+/* ─── Bar Chart ─── */
+const months = ['5月','6月','7月','8月','9月','10月','11月','12月','1月','2月','3月','4月'];
+const thisYear = [210,245,290,320,260,340,390,280,210,250,370,428];
+const lastYear = [180,210,250,280,230,290,340,250,190,220,310,363];
+const maxVal = Math.max(...thisYear, ...lastYear);
+
+const chart = document.getElementById('bar-chart');
+const labels = document.getElementById('chart-labels');
+
+months.forEach((m, i) => {
+  const group = document.createElement('div');
+  group.className = 'chart-bar-group';
+
+  const b1 = document.createElement('div');
+  b1.className = 'bar bar-secondary';
+  b1.style.height = (lastYear[i] / maxVal * 100) + '%';
+  b1.title = `去年${m}: ¥${lastYear[i]}万`;
+
+  const b2 = document.createElement('div');
+  b2.className = 'bar bar-primary';
+  b2.style.height = (thisYear[i] / maxVal * 100) + '%';
+  b2.title = `今年${m}: ¥${thisYear[i]}万`;
+
+  group.appendChild(b1);
+  group.appendChild(b2);
+  chart.appendChild(group);
+
+  const lbl = document.createElement('div');
+  lbl.className = 'chart-label';
+  lbl.textContent = m;
+  labels.appendChild(lbl);
+});
+</script>
+</body>
+</html>
